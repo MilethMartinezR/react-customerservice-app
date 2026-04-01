@@ -1,5 +1,8 @@
 import React, {useEffect, useState} from "react";
 import CustomerService from "../service/CustomerService";
+import { DataTable } from 'primereact/datatable';
+import { Column } from 'primereact/column';
+import { Card } from 'primereact/card';
 
 function AllCustomers(){
 
@@ -9,47 +12,26 @@ function AllCustomers(){
         CustomerService.getAllCustomers()
         .then(res => {
             setCustomers(res.data);
+        })
+        .catch(error => {
+            console.error("Error fetching customers: ", error);
+            // Aquí podrías manejar el error, por ejemplo, mostrando un mensaje al usuario
         });
     },[]);
 
     return(
-
-        <div>
-            <h2>All Customers</h2>
-
-            <table border="1">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>Address</th>
-                        <th>Location</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    {customers.map(customer => (
-
-                        <tr key={customer.id}>
-                            <td>{customer.id}</td>
-                            <td>{customer.firstName}</td>
-                            <td>{customer.lastName}</td>
-                            <td>{customer.address}</td>
-                            <td>{customer.location}</td>
-                        </tr>
-
-                    ))}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
+        <Card title="Customer List">
+            <DataTable value={customers} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '50rem' }}
+                paginatorTemplate="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
+                currentPageReportTemplate="{first} to {last} of {totalRecords}">
+                <Column field="id" header="ID" sortable></Column>
+                <Column field="firstName" header="First Name" sortable></Column>
+                <Column field="lastName" header="Last Name" sortable></Column>
+                <Column field="address" header="Address" sortable></Column>
+                <Column field="location" header="Location" sortable></Column>
+            </DataTable>
+        </Card>
     )
-
 }
 
 export default AllCustomers;
