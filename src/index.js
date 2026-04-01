@@ -1,17 +1,30 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import {BrowserRouter, Routes, Route} from "react-router-dom";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+import AllCustomers from "./components/AllCustomers";
+import SaveCustomer from "./components/SaveCustomer";
+import DeleteCustomer from "./components/DeleteCustomer";
+import FindCustomer from "./components/FindCustomer";
+import Menu from "./Menu";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+    <BrowserRouter>
+
+        <Menu/>
+
+        <Routes>
+
+            <Route path="/" element={<AllCustomers/>}/>
+            <Route path="/save" element={<SaveCustomer/>}/>
+            <Route path="/delete" element={<DeleteCustomer/>}/>
+            <Route path="/find" element={<FindCustomer/>}/>
+
+        </Routes>
+
+    </BrowserRouter>
+
+);
